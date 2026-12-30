@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RetroBox X Ultimate</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;background:#080812;color:white;
+  font-family:Arial,sans-serif;
+}
+header{
+  padding:22px;text-align:center;
+  color:#00d9ff;font-size:clamp(25px,5vw,42px);
+  font-weight:bold;text-shadow:0 0 16px #00d9ff;
+}
+.layout{display:flex;gap:18px;padding:18px}
+nav{width:220px;flex-shrink:0}
+button{
+  width:100%;padding:16px;margin-bottom:10px;
+  color:white;background:#10152d;
+  border:1px solid #244c85;border-radius:12px;
+  font-size:17px;text-align:left;cursor:pointer;
+}
+button.active,button:focus{
+  outline:none;border:2px solid #00d9ff;
+  background:#102b50;box-shadow:0 0 14px #00bfff;
+}
+main{flex:1;min-width:0}
+.hero{
+  min-height:220px;padding:30px;border-radius:18px;
+  border:2px solid #00d9ff;
+  background:linear-gradient(120deg,#17104b,#30105b,#071b38);
+  box-shadow:0 0 18px #007bff;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.hero h1{font-size:clamp(26px,5vw,48px);color:#00d9ff}
+.hero p{font-size:18px}
+.tiles{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;margin-top:18px;
+}
+.tile{
+  min-height:120px;padding:22px;text-align:center;
+  border:1px solid #00aaff;border-radius:14px;
+  background:#10152b;cursor:pointer;
+}
+.tile strong{display:block;color:#00d9ff;font-size:19px;margin-bottom:8px}
+#status{color:#c6a4ff;padding:14px}
+@media(max-width:650px){
+ .layout{display:block;padding:12px}
+ nav{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:7px}
+ nav button{margin:0;padding:12px;font-size:14px}
+ .tiles{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<header>✦ RETROBOX X ULTIMATE ✦</header>
+<div class="layout">
+<nav id="menu">
+  <button class="active">Главное меню</button>
+  <button>Игры</button>
+  <button>Эмуляторы</button>
+  <button>Избранное</button>
+  <button>Настройки</button>
+  <button>О программе</button>
+</nav>
+<main>
+  <section class="hero">
+    <h1>NEON RETRO</h1>
+    <p>Ваша ретро-коллекция. В одном месте.</p>
+    <p>PLAY • EXPLORE • ENJOY</p>
+  </section>
+  <section class="tiles">
+    <button class="tile"><strong>Ретро-игры</strong>NES • SNES • Sega</button>
+    <button class="tile"><strong>Аркады</strong>Классические аркады</button>
+    <button class="tile"><strong>8 / 16 бит</strong>GB • GBA • MD</button>
+    <button class="tile"><strong>Настройки</strong>Тема • Язык • Звук</button>
+  </section>
+  <p id="status">Выбрано: Главное меню</p>
+</main>
+</div>
+<script>
+const buttons=[...document.querySelectorAll("#menu button")];
+const status=document.querySelector("#status");
+buttons.forEach(button=>{
+  button.addEventListener("click",()=>{
+    buttons.forEach(item=>item.classList.remove("active"));
+    button.classList.add("active");
+    status.textContent="Выбрано: "+button.textContent;
+  });
+});
+document.addEventListener("keydown",event=>{
+  let index=buttons.findIndex(button=>button.classList.contains("active"));
+  if(event.key==="ArrowDown")index=(index+1)%buttons.length;
+  else if(event.key==="ArrowUp")index=(index-1+buttons.length)%buttons.length;
+  else return;
+  buttons[index].click();
+});
+</script>
+</body>
+</html>
