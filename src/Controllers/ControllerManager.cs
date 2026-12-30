@@ -1,51 +1,35 @@
-
 using System;
-using System.Linq;
-using Windows.Gaming.Input;
 
 namespace RetroBox.Controllers;
 
-public class ControllerManager
-{
-    private Gamepad? _gamepad;
+public class ControllerManager : IDisposable
 
-    public bool IsConnected => _gamepad != null;
+{
+
+    public bool IsConnected { get; private set; }
 
     public ControllerManager()
-    {
-        Gamepad.GamepadAdded += OnGamepadAdded;
-        Gamepad.GamepadRemoved += OnGamepadRemoved;
 
-        _gamepad = Gamepad.Gamepads.FirstOrDefault();
+    {
+
+        IsConnected = false;
+
     }
 
-    private void OnGamepadAdded(
-        object sender,
-        Gamepad gamepad)
-    {
-        _gamepad ??= gamepad;
-    }
+    public void SetConnectionStatus(bool connected)
 
-    private void OnGamepadRemoved(
-        object sender,
-        Gamepad gamepad)
     {
-        if (_gamepad == gamepad)
-            _gamepad = Gamepad.Gamepads.FirstOrDefault();
-    }
 
-    public GamepadReading GetInput()
-    {
-        if (_gamepad == null)
-            return default;
+        IsConnected = connected;
 
-        return _gamepad.GetCurrentReading();
     }
 
     public void Dispose()
+
     {
-        Gamepad.GamepadAdded -= OnGamepadAdded;
-        Gamepad.GamepadRemoved -= OnGamepadRemoved;
-        _gamepad = null;
+
+        IsConnected = false;
+
     }
+
 }
