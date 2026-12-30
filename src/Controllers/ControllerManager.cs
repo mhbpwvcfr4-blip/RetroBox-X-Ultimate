@@ -48,4 +48,4 @@ public class ControllerManager
         Gamepad.GamepadRemoved -= OnGamepadRemoved;
         _gamepad = null;
     }
-} 
+}
